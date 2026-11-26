@@ -45,6 +45,12 @@ LINKS = [
     (".config/tmux/tmux.conf", "tmux/tmux.conf"),
     (".config/nvim/init.lua", "nvim/init.lua"),
     (".config/fontconfig/fonts.conf", "fontconfig/fonts.conf"),
+    # Coding agents: one shared instructions file, per-tool settings.
+    (".claude/CLAUDE.md", "ai/AGENTS.md"),
+    (".config/opencode/AGENTS.md", "ai/AGENTS.md"),
+    (".claude/settings.json", "ai/claude/settings.json"),
+    (".config/opencode/cli.json", "ai/opencode/cli.json"),
+    (".claude/skills/kicad", "ai/skills/kicad"),
 ]
 
 
@@ -152,7 +158,10 @@ def clean_backups(dry_run: bool) -> None:
                 print(f"  would delete {path}")
             else:
                 print(f"  delete {path}")
-                path.unlink()
+                if path.is_dir() and not path.is_symlink():
+                    shutil.rmtree(path)
+                else:
+                    path.unlink()
             removed += 1
 
     if not removed:

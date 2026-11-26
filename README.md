@@ -26,6 +26,28 @@ The deploy script needs Python 3 and handles Arch Linux and Debian/Ubuntu.
 | `nvim/init.lua` | `~/.config/nvim/init.lua` | symlink |
 | `fontconfig/fonts.conf` | `~/.config/fontconfig/fonts.conf` | symlink |
 | `konsole/*` | `~/.local/share/konsole/` | copy |
+| `ai/AGENTS.md` | `~/.claude/CLAUDE.md` | symlink |
+| `ai/AGENTS.md` | `~/.config/opencode/AGENTS.md` | symlink |
+| `ai/claude/settings.json` | `~/.claude/settings.json` | symlink |
+| `ai/opencode/cli.json` | `~/.config/opencode/cli.json` | symlink |
+| `ai/skills/kicad/` | `~/.claude/skills/kicad/` | symlink (opencode reads it too) |
+
+### Coding agents (Claude Code + opencode)
+
+`ai/AGENTS.md` holds the shared rules (commit style, no attribution) and is
+linked as the global instructions file of both tools, so edit it once. Tool
+settings stay separate because their formats differ: `ai/claude/settings.json`
+for Claude Code, `ai/opencode/cli.json` for opencode. Skills live in
+`ai/skills/`; opencode also loads `~/.claude/skills`, so both tools see them.
+
+Never add these, they stay local: `~/.claude/.credentials.json`,
+`~/.claude/settings.local.json`, `~/.claude/projects/`, the claude.ai-managed
+`~/.claude/skills/synced/`, and `~/.config/opencode/service.json` (it holds a
+password).
+
+Both tools can rewrite their settings from their UIs. If `ls -l` shows that
+`~/.claude/settings.json` or `~/.config/opencode/cli.json` is no longer a
+symlink, copy the changes back into the repo and re-run `./deploy.py`.
 
 ## 1. Clone the repo
 
