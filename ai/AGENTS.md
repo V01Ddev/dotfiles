@@ -8,7 +8,7 @@ dotfiles repo. Keep this file tool-neutral: no tool-specific syntax such as
 ## Git commits
 
 Use Conventional Commits for every commit message and PR title. The full
-cheatsheet is `basic_docs/commits-cheetsheet.md` in the dotfiles repo.
+cheatsheet is `basic_docs/commits-cheatsheet.md` in the dotfiles repo.
 
 Format: `<type>(<scope>): <subject>`
 
