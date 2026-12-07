@@ -12,6 +12,9 @@ this repo is public.
 
 The deploy script needs Python 3 and handles Arch Linux and Debian/Ubuntu.
 
+Forgot a key binding? See the [tmux & fzf shortcuts](basic_docs/shortcuts.md)
+cheatsheet.
+
 ## Deployment map
 
 | Repo path | Destination | How |
