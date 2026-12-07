@@ -42,6 +42,11 @@ if command -v fzf >/dev/null 2>&1; then
 
     # Keep the Ctrl-T picker compact in short tmux panes.
     export FZF_CTRL_T_OPTS='--min-height=10'
+
+    # Alt-C: Tab narrows the list to the highlighted directory's subtree
+    # (query becomes "^dir/ ", a prefix match), so Tab again drills deeper.
+    # The walker already ends dirs with '/'. +first re-highlights the top row.
+    export FZF_ALT_C_OPTS="--bind 'tab:transform-query(printf \"^%s \" {})+first'"
 fi
 
 # opencode
