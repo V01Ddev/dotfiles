@@ -32,3 +32,12 @@ Types:
 
 Never add attribution to commits or pull requests: no `Co-Authored-By`
 trailers, no "Generated with ..." lines, no mention of the AI tool used.
+
+## Settings files are public
+
+The user-level settings files (`~/.claude/settings.json`,
+`~/.config/opencode/...`) are symlinks into a public dotfiles repo. Put only
+generic settings there. Anything naming a project, host, URL, account ID,
+local path, or secret goes in an untracked local file instead:
+`~/.claude/settings.local.json` for all projects, or
+`<project>/.claude/settings.local.json` for one project.
